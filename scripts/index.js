@@ -72,10 +72,9 @@ function getCardElement(data) {
     cardLikeBtnEl.classList.toggle("card__like-btn_active");
 
   });
-const cardDeleteBtnEl = cardElement.querySelector(".card__delete-btn");
+   const cardDeleteBtnEl = cardElement.querySelector(".card__delete-btn");
   cardDeleteBtnEl.addEventListener("click", () => {
-    cardElement.closest(".card").remove();
-    cardElement = null;
+    cardElement.remove();
   });
   cardImageEl.addEventListener("click", () =>{
     previewImageEl.src = data.link;
