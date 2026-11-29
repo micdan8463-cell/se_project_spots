@@ -10,12 +10,14 @@
   justify-content: center;
   align-items: center;
   opacity: 0;
-  transition: visibility 0.3s, opacity 0.3s;
+  transition:
+    visibility 0.3s,
+    opacity 0.3s;
   padding: 0 10px;
 }
 
 .modal_type_preview {
- padding: 0 16px;
+  padding: 0 16px;
 }
 
 .modal_is-opened {
@@ -33,9 +35,8 @@
   box-sizing: border-box;
 }
 
-
 .modal__close-btn {
-  position:absolute;
+  position: absolute;
   background: transparent;
   background-image: url(../images/CloseIcon.png);
   background-repeat: no-repeat;
@@ -52,7 +53,6 @@
   background-image: url(../images/closebutton.svg);
   top: 0;
   right: -52.5px;
-
 }
 
 .modal__close_type_preview:hover {
@@ -65,7 +65,7 @@
   cursor: pointer;
 }
 
-  .visually-hidden {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -76,7 +76,7 @@
 
 .modal__title {
   margin: 0 0 32px;
-  font-family:  "Poppins", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   font-weight: 500;
   font-style: normal;
   font-size: 32px;
@@ -86,7 +86,7 @@
 }
 
 .modal__form {
-  display:flex;
+  display: flex;
   flex-direction: column;
 }
 
@@ -98,8 +98,8 @@
   font-size: 16px;
   line-height: 110.00000000000001%;
   letter-spacing: 0;
-  color: #212121B2;
-  }
+  color: #212121b2;
+}
 
 .modal__input {
   display: block;
@@ -120,14 +120,14 @@
 }
 
 .modal__input::placeholder {
-  color:#2121214d;
+  color: #2121214d;
 }
 
 .modal__submit-btn {
   background-color: #212121;
   max-width: 156px;
   width: 100%;
-  color: #FCF5E5;
+  color: #fcf5e5;
   height: 52px;
   border-radius: 8px;
   padding-top: 18px;
@@ -167,19 +167,18 @@
   width: fit-content;
   display: inline-block;
   background-color: #212121;
-   opacity: 1;
-   margin: 0;
-   border-radius: 8px;
-   padding-top: 4px;
-   padding-right: 8px;
-   padding-bottom: 4px;
+  opacity: 1;
+  margin: 0;
+  border-radius: 8px;
+  padding-top: 4px;
+  padding-right: 8px;
+  padding-bottom: 4px;
   padding-left: 8px;
+}
 
- }
-
-@media screen and (max-width: 480px){
+@media screen and (max-width: 480px) {
   .modal__container {
-   padding: 22px 12px 12px;
+    padding: 22px 12px 12px;
   }
 
   .modal__title {
@@ -202,8 +201,8 @@
   }
 }
 
-@media screen and (max-width: 627px){
- /*Placed below the 480px media querry to avoid being overritten.*/
+@media screen and (max-width: 627px) {
+  /*Placed below the 480px media querry to avoid being overritten.*/
   .modal__close_type_preview {
     top: -48px;
     right: 0;
@@ -211,5 +210,18 @@
 
   .modal__image {
     max-width: unset;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .modal__close-btn {
+    top: 20px;
+    right: 20px;
+    max-width: none;
+  }
+
+  .modal__submit-btn {
+    max-width: none;
+    width: 100%;
   }
 }

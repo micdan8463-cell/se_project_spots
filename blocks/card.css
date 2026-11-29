@@ -47,23 +47,23 @@
 }
 
 .card__delete-btn {
-position: absolute;
-width: 32px;
-height: 32px;
-opacity: 1;
-top: 9px;
-right: 10px;
-background-image: url(../images/trash2.svg);
-background-repeat: no-repeat;
-background-position: center;
-background-color: #0000004D;
-border: none;
-border-radius: 50%;
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  opacity: 1;
+  top: 9px;
+  right: 10px;
+  background-image: url(../images/trash2.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #0000004d;
+  border: none;
+  border-radius: 50%;
 }
 
 .card__delete-btn:hover {
   cursor: pointer;
-  background-color: #FF6565;
+  background-color: #ff6565;
 }
 
 .card__like-btn {
@@ -88,16 +88,15 @@ border-radius: 50%;
 }
 
 .card__like-btn_active:hover {
- opacity: 0.4;
+  opacity: 0.4;
 }
 
 @media screen and (max-width: 627px) {
-
   .card__image {
-  height: 288px;
-}
+    height: 288px;
+  }
 
-.card__title {
+  .card__title {
     max-width: 235px;
   }
 }

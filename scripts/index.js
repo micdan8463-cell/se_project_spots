@@ -1,4 +1,3 @@
-
 const initialCards = [
   {
     name: "Golden Gate Bridge",
@@ -37,8 +36,12 @@ const editProfileModal = document.querySelector("#edit-profile-modal");
 const editProfileCloseBtn = editProfileModal.querySelector(".modal__close-btn");
 const editProfileForm = editProfileModal.querySelector(".modal__form");
 
-const editProfileNameInput = editProfileModal.querySelector("#profile-name-input");
-const editProfileDescriptionInput = editProfileModal.querySelector("#profile-description-input");
+const editProfileNameInput = editProfileModal.querySelector(
+  "#profile-name-input",
+);
+const editProfileDescriptionInput = editProfileModal.querySelector(
+  "#profile-description-input",
+);
 
 const newPostModal = document.querySelector("#new-post-modal");
 const newPostCloseBtn = newPostModal.querySelector(".modal__close-btn");
@@ -50,7 +53,9 @@ const linkInputEl = addCardFormEl.querySelector("#card-image-input");
 const profileNameEl = document.querySelector(".profile__name");
 const profileDescriptionEl = document.querySelector(".profile__description");
 
-const cardTemplate = document.querySelector("#card-template").content.querySelector(".card");
+const cardTemplate = document
+  .querySelector("#card-template")
+  .content.querySelector(".card");
 const cardsList = document.querySelector(".cards__list");
 
 const previewModal = document.querySelector("#preview-modal");
@@ -70,13 +75,12 @@ function getCardElement(data) {
   const cardLikeBtnEl = cardElement.querySelector(".card__like-btn");
   cardLikeBtnEl.addEventListener("click", () => {
     cardLikeBtnEl.classList.toggle("card__like-btn_active");
-
   });
-   const cardDeleteBtnEl = cardElement.querySelector(".card__delete-btn");
+  const cardDeleteBtnEl = cardElement.querySelector(".card__delete-btn");
   cardDeleteBtnEl.addEventListener("click", () => {
     cardElement.remove();
   });
-  cardImageEl.addEventListener("click", () =>{
+  cardImageEl.addEventListener("click", () => {
     previewImageEl.src = data.link;
     previewImageEl.alt = data.name;
     previewCaptionEl.textContent = data.name;
@@ -86,14 +90,13 @@ function getCardElement(data) {
   return cardElement;
 }
 
-function openModal(Modal) {
-  Modal.classList.add("modal_is-opened");
+function openModal(modal) {
+  modal.classList.add("modal_is-opened");
 }
 
-function closeModal(Modal) {
-  Modal.classList.remove("modal_is-opened");
+function closeModal(modal) {
+  modal.classList.remove("modal_is-opened");
 }
-
 
 editProfileBtn.addEventListener("click", function () {
   editProfileNameInput.value = profileNameEl.textContent;
@@ -102,11 +105,9 @@ editProfileBtn.addEventListener("click", function () {
   openModal(editProfileModal);
 });
 
-
 editProfileCloseBtn.addEventListener("click", function () {
   closeModal(editProfileModal);
 });
-
 
 addCardBtn.addEventListener("click", function () {
   openModal(newPostModal);
@@ -114,13 +115,11 @@ addCardBtn.addEventListener("click", function () {
 
 previewModal.addEventListener("click", function () {
   closeModal(previewModal);
-})
-
+});
 
 newPostCloseBtn.addEventListener("click", function () {
   closeModal(newPostModal);
 });
-
 
 function handleEditProfileSubmit(evt) {
   evt.preventDefault();
@@ -132,7 +131,6 @@ function handleEditProfileSubmit(evt) {
 }
 
 editProfileForm.addEventListener("submit", handleEditProfileSubmit);
-
 
 function handleAddCardSubmit(evt) {
   evt.preventDefault();
@@ -151,7 +149,6 @@ function handleAddCardSubmit(evt) {
 }
 
 addCardFormEl.addEventListener("submit", handleAddCardSubmit);
-
 
 initialCards.forEach(function (item) {
   const cardElement = getCardElement(item);
