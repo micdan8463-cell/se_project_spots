@@ -53,6 +53,8 @@
   background-image: url(../images/closebutton.svg);
   top: 0;
   right: -52.5px;
+  height: 40px;
+  width: 40px;
 }
 
 .modal__close_type_preview:hover {
@@ -223,5 +225,20 @@
   .modal__submit-btn {
     max-width: none;
     width: 100%;
+  }
+
+  .modal_type_preview {
+    padding: 0 16px;
+    width: 288px;
+  }
+
+  .modal__close_type_preview {
+    background-image: url(../images/closebutton.svg);
+    top: -40px;
+    right: 0px;
+    position: absolute;
+  }
+  .modal__image {
+    max-width: 90vw;
   }
 }
