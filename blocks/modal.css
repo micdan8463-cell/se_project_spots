@@ -101,6 +101,7 @@
   line-height: 110.00000000000001%;
   letter-spacing: 0;
   color: #212121b2;
+  display: block;
 }
 
 .modal__input {
@@ -123,6 +124,18 @@
 
 .modal__input::placeholder {
   color: #2121214d;
+  opacity: .3;
+}
+
+.modal__input:hover {
+  border: 1px solid rgb(33, 33, 33);
+}
+
+.modal__error {
+  display: block;
+  margin-top: 8px;
+  /* find correct font and color */
+  color: red;
 }
 
 .modal__submit-btn {
