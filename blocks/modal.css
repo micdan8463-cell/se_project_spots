@@ -124,7 +124,7 @@
 
 .modal__input::placeholder {
   color: #2121214d;
-  opacity: .3;
+  opacity: 0.3;
 }
 
 .modal__input:hover {
