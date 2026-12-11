@@ -60,6 +60,8 @@
   letter-spacing: 0;
   border: none;
   background: transparent;
+  margin-top: 114px;
+  margin-right: auto;
 }
 
 .profile__edit-btn:hover {

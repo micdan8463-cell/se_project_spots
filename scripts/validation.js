@@ -7,8 +7,7 @@ const showInputError = (formEl, inputEl, errorMsg) => {
 const hideInputError = (formEl, inputEl) => {
   const errorMsgEl = formEl.querySelector(`#${inputEl.id}-error`);
   errorMsgEl.textContent = "";
-    inputEl.classList.remove("modal__input_type_error");
-
+  inputEl.classList.remove("modal__input_type_error");
 };
 
 const checkInputValidity = (formEl, inputEl) => {
@@ -19,13 +18,37 @@ const checkInputValidity = (formEl, inputEl) => {
   }
 };
 
+const hasInvalidInput = (inputList) => {
+  return inputList.some((input) => {
+    return !input.validity.valid;
+  });
+};
+const toggleButtonState = (inputList, ButtonEl) => {
+  if (hasInvalidInput(inputList)) {
+    disableButton(ButtonEl);
+  } else {
+       ButtonEl.disabled = false;
+    //remove the disabled class
+  }
+};
+
+const disableButton = (buttonEl) => {
+  buttonEl.disabled = true;
+    //add a moddifier class to the buttonEl to make it grey
+    //Don't forget the css
+};
+
+const resetValidation = (formEl, inputList) => {
+  inputList.forEach((input) => {
+    hideInputError(formEl, input);
+  });
+};
+
 const setEventListeners = (formEl) => {
   const inputList = Array.from(formEl.querySelectorAll(".modal__input"));
   const buttonElement = formEl.querySelector("modal__submit-btn");
 
-  //todo handle initial states
-
-  // toggleButtonState(inputList, buttonElement);
+  toggleButtonState(inputList, buttonElement);
 
   inputList.forEach((inputElement) => {
     inputElement.addEventListener("input", function () {

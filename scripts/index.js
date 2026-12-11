@@ -46,7 +46,7 @@ const editProfileDescriptionInput = editProfileModal.querySelector(
 const newPostModal = document.querySelector("#new-post-modal");
 const newPostCloseBtn = newPostModal.querySelector(".modal__close-btn");
 const addCardFormEl = newPostModal.querySelector(".modal__form");
-
+const cardSubmitBtn = newPostModal.querySelector(".modal__button");
 const captionInputEl = addCardFormEl.querySelector("#card-caption-input");
 const linkInputEl = addCardFormEl.querySelector("#card-image-input");
 
@@ -101,7 +101,7 @@ function closeModal(modal) {
 editProfileBtn.addEventListener("click", function () {
   editProfileNameInput.value = profileNameEl.textContent;
   editProfileDescriptionInput.value = profileDescriptionEl.textContent;
-
+  resetValidation(editProfileForm,[editProfileNameInput, editProfileDescriptionInput]);
   openModal(editProfileModal);
 });
 
@@ -128,6 +128,28 @@ function handleEditProfileSubmit(evt) {
   profileDescriptionEl.textContent = editProfileDescriptionInput.value;
 
   closeModal(editProfileModal);
+}
+
+function handleCardSubmit(evt) {
+  evt.preventDefault();
+  const values = { name:captionInputEl.value, link: linkInputEl.value};
+  const cardEl = getCardElement(values);
+  cardsList.prepend(cardEl);
+  evt.target.reset();
+  disableButton(cardSubmitBtn);
+  closeModal(cardModal);
+}
+
+function handleDeleteCard(evt) {
+  evt.target.closest(".card").remove();
+}
+
+function handleLike(evt) {
+  evt.target.classList.toggle("card__like-button_active");
+}
+
+function handleImageClick(data) {
+  previewImageEl.src = data.link;
 }
 
 editProfileForm.addEventListener("submit", handleEditProfileSubmit);
