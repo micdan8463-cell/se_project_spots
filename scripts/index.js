@@ -36,7 +36,7 @@ const editProfileModal = document.querySelector("#edit-profile-modal");
 const editProfileForm = editProfileModal.querySelector(".modal__form");
 
 // Select edit profile inputs
-const inputList = editProfileForm.querySelectorAll(".modal__input");
+const inputList = Array.from(editProfileForm.querySelectorAll(".modal__input"));
 
 const editProfileNameInput = editProfileModal.querySelector(
   "#profile-name-input",
